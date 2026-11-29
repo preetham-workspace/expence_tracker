@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request,redirect,url_for
 from pymongo import MongoClient
 
 app = Flask(__name__)
@@ -12,16 +12,17 @@ def home():
 
 @app.route("/home_page", methods=["GET", "POST"])
 def home_page():
-    if request.method == "GET":
-        return render_template("dashbord.html")
+    if request.method == "POST":
 
-    expense = {
-        "expense_name": request.form.get("expense_name"),
-        "amount_spend": request.form.get("amount_spend"),
-        "category": request.form.get("category"),
-    }
-    expenses.insert_one(expense)
-    return render_template("completed.html", user_name=expense["category"])
+        expense = {
+            "expense_name": request.form.get("expense_name"),
+            "amount_spend": request.form.get("amount_spend"),
+            "category": request.form.get("category"),
+        }
+        expenses.insert_one(expense)
+        return redirect(url_for("home_page",expense=expense))
+    expense=request.args.get("expense")    
+    return render_template("dashbord.html",user_name=expense)
 
 
 if __name__ == "__main__":

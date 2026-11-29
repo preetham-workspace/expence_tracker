@@ -13,6 +13,7 @@ def home():
 @app.route("/home_page", methods=["GET", "POST"])
 def home_page():
     if request.method == "POST":
+        
 
         expense = {
             "expense_name": request.form.get("expense_name"),

@@ -4,16 +4,7 @@
         <title>this is a site</title>
     </head>
     <body>
-        <form action="/data_handeler" method="POST">
-            <!-- <label for="user_name">Enter you'r name</label>
-            <input type="text" name="user_name" id="user_name" placeholder="ex: i show speed">
-            <br><br>
-            <label for="user_income">Enter you'r income</label>
-            <input type="text" name="user_income" id="user_income" placeholder="ex: 50,000">
-            <br><br>
-            <label for="user_email">Enter you'r email</label>
-            <input type="text" name="user_email" id="user_email" placeholder="ex: abc@email.com">
-            <br> -->
+        <form action="/home_page" method="POST">
             <label for="expense_name">Enter your expense name</label>
             <br>
             <input type="text" name="expense_name" id="expense_name">
@@ -32,5 +23,10 @@
             <br><br>
             <button type="submit">submit</button>
         </form>
+        {% for expense in expenses %}
+            <dev>
+
+            </dev>
+        {% endfor %}
     </body>
 </html>

@@ -14,15 +14,15 @@ def login():
 
 @app.route("/data_handeler",methods=["POST"])
 def data_handel():
-    user_name=request.form.get("user_name")
-    user_income=request.form.get("user_imcome")
-    user_email=request.form.get("user_email")
-    store_user_data(data_location=data_location("user"),
-                    user_name=user_name,
-                    user_income=user_income,
-                    user_email=user_email
-                    )
-    return render_template("completed.html",user_name=user_name)
+    expense_name=request.form.get("expense_name")
+    amount_spend=request.form.get("amount_spend")
+    category=request.form.get("category")
+
+    data_location("expenses").insert_one({"expence_name":expense_name,
+                                          "amount_spend":amount_spend,
+                                          "category":category})
+
+    return render_template("completed.html",user_name=category)
 
 
 
@@ -33,18 +33,22 @@ def data_location(type):
 
     db = client["expense_tracker"]
 
-    expenses = db[type]
+    location = db[type]
 
-    return expenses
+    return location
 
-def store_user_data(data_location,user_name,user_income,user_email):
-    new_user={
-        "user_name":user_name,
-        "user_income":user_income,
-        "user_email":user_email
-    }
-    data_location.insert_one(new_user)
-    return 
+# def store_user_data(data_location,
+#                     user_name,
+#                     user_income,
+#                     user_email
+#                     ):
+#     new_user={
+#         "user_name":user_name,
+#         "user_income":user_income,
+#         "user_email":user_email
+#     }
+#     data_location.insert_one(new_user)
+#     return 
 
 
 

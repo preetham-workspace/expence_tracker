@@ -5,7 +5,7 @@
     </head>
     <body>
         <form action="/data_handeler" method="POST">
-            <label for="user_name">Enter you'r name</label>
+            <!-- <label for="user_name">Enter you'r name</label>
             <input type="text" name="user_name" id="user_name" placeholder="ex: i show speed">
             <br><br>
             <label for="user_income">Enter you'r income</label>
@@ -13,7 +13,23 @@
             <br><br>
             <label for="user_email">Enter you'r email</label>
             <input type="text" name="user_email" id="user_email" placeholder="ex: abc@email.com">
+            <br> -->
+            <label for="expense_name">Enter your expense name</label>
             <br>
+            <input type="text" name="expense_name" id="expense_name">
+            <br><br>
+            <label for="amount_spend">Enter how much you spend</label>
+            <br>
+            <input type="text" name="amount_spend" id="amount_spend">
+            <br><br>
+            <label for="category">select a category</label>
+            <br>
+            <select name="category" id="category">
+                <option value=null>select a option</option>
+                <option value="food">Food</option>
+                <option value="bills">Bills</option>
+            </select>
+            <br><br>
             <button type="submit">submit</button>
         </form>
     </body>
